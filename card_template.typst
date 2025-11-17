@@ -1,0 +1,65 @@
+#set align(center)
+#set text(
+  font: "New Computer Modern",
+  size: 5pt
+)
+
+#let title_rect(text) = {
+rect(
+    inset: 8pt,
+    fill: rgb("e4e5ea"),
+    width: 100%,
+)[#text]
+}
+
+#let positive_rect(text) = {
+rect(
+    inset: 8pt,
+    fill: rgb("e4e5ea"),
+    width: 100%,
+    height: 20mm,
+)[#text]
+}
+
+#let negative_rect(text)= {
+rect(
+    inset: 8pt,
+    fill: rgb("e4e5ea"),
+    width: 100%,
+    height: 20mm,
+)[#text]
+}
+
+#let explanation_rect(text)= {
+rect(
+    inset: 8pt,
+    fill: rgb("e4e5ea"),
+    width: 100%,
+    height: 20mm,
+)[#text]
+}
+#let spacer() = rect(
+    inset: 8pt,
+    fill: rgb("e4e5ea"),
+    width: 100%,
+)
+
+#let card(title, explanation, pos, neg, background) = {
+grid(
+    columns: (60mm, 60mm),
+    gutter: 1pt,
+    grid(
+        columns: (60mm),
+        rows: (auto),
+        gutter: 3pt,
+        title_rect(title),
+        spacer(),
+        explanation_rect(explanation),
+        positive_rect(pos),
+        negative_rect(neg),
+    ),
+    image(background, width: 100%),
+)
+}
+
+
