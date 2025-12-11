@@ -71,5 +71,112 @@ grid(
 #grid(
     columns: 2,
     gutter: 1pt,
-    ##_CARDS_HERE_##
+
+    // Movement Cards for the Students. Anyone can move one step per action point. Those cards
+    // allows you to move more than one step per action point.
+    card(
+        "Ticket To Ride",
+        "Move between neighbourhoods, transport is free after all.",
+        "You listen to beatles while ridding a smooth ride",
+        "Sheeps are in the streets, you forgot about the sheep parade. And she doesn't care :( \n Stuck for one round",
+        "students.png",
+        "10"
+    ),
+    card(
+        "Highway to Hell",
+        "You got a free ride at a Carloh, Move up to 10 places.",
+        "AC/DC Blasts loudly from the speakers, you feel alive.",
+        "Too many red traffic lights, roll a dice to see how many places you moved.",
+        "students.png",
+        "10"
+    ),
+    card(
+        "Mercedes Benz",
+        "You get a bus to a different neighbourhood. The driver looks like Janis Joplin.",
+        "Music from woodstock blasts from the driver seat, and she sings quite well. Maybe it's Janis Joplin after all.",
+        "The driver stops in gare, and you see her buying something shady, and disappears. You are in gare.",
+        "students.png",
+        "10"
+    ),
+    card(
+        "Velo'h Mellow Marshmallow",
+        "You find a `free` Veloh around, and quickly gets on top of it, you can move 5 stops.",
+        "You feel the muscles of your leg and the wind in your face, the sweet feeling of liberty.",
+"You feel the muscles of your leg, and they hurt. Someone gives you a ticket to Coque, you look weak.
+spend one turn in Coque to not raise suspicions",
+        "students.png",
+        "10"
+    ),
+    card(
+        "Crazy Train",
+        "If you are in Gare, Paffendal or Dommeldange, Go on the train. It's *magic*. get out anywhere you like.",
+        "Suddenly you see Dio and Ozzy sitting near you in the train, life is good.",
+        "The magic was just stress, you find yourself in Gare again. Life is hard.",
+        "students.png",
+        "10"
+    ),
+    card(
+        "Tram tram tram",
+        "The tram system is marvelous, and can leave you anywhere on the radius of your hand",
+        "You see the ruins of the castles over the bridge while the trip allows you to breath a little.",
+        "A car hits the tram near Hammilius, police is around. Roll a test for self-control (1D20, difficulty 10)",
+        "students.png",
+        "10"
+    ),
+    card(
+        "All your base are belong to us",
+        "The tram system is marvelous, and can leave you anywhere on the radius of your hand",
+        "You see the ruins of the castles over the bridge while the trip allows you to breath a little.",
+        "A car hits the tram near Hammilius, police is around. Roll a test for self-control (1D20, difficulty 10)",
+        "students.png",
+        "10"
+    ),
+    card(
+        "The Bock Casemates",
+        "You run to the casemates trying to cross the city fast, choose the border of a neighbourhood to go.",
+        "You take the time to appreciate the view of those ancient tunnels",
+        "Someone thinks you work there, you lose one round explaining them you in fact, do not, work there.",
+        "students.png",
+        "10"
+    ),
+    card(
+        "Another kind of trip",
+        "You go to Gare, and someone offers you a free trip.",
+        "Yeah, all trains are free mate. You get away from the drug dealer.",
+        "You take the free trip and the world spins around. You lose one round and wakes up
+in the dumpsters of a home in a random part of town.",
+        "students.png",
+        "10"
+    ),
+    card(
+        "Good on Trip Advisor",
+        "You hide on a moving truck and moves 5 stops.",
+        "The truck driver is oblivious and you enjoy the adrenaline, you jump just in time, some school kids applaud you.",
+        "Something hurts your hand. Broken glass, in a plastic bag? What are we? Barbarians?
+Go to the nearest hospital, wait one turn.",
+        "students.png",
+        "10"
+    ),
+    card(
+        "The Sugarloaf Cable Car",
+        "If you are near paffendal, you can move between neighbourhoods",
+        "You feel like james bond when he was against the man with the golden gun,
+the only things missing are the Rio de Janeiro Sun, Heat, and Beach.",
+        "The cable car stops in the middle of the trip, it's broken! You see your life
+pass as the company takes it's time to fix it. You lose one round",
+        "students.png",
+        "10"
+    ),
+    card(
+        "Veloh's and Furious",
+        "You use a bike from the city to run around 5 spots in one action",
+        "This is a new veloh bike, they are good, you feel like you could do this all day.",
+        "Someone sees you stealing the bike and call the cops. If police is in the game they
+take one free movement torwards your direction, if not, they join the game.",
+        "students.png",
+        "10"
+    ),
+
+    // Cards that allow the Student helper to find homes faster, or to save the students in some other way.
+
 )
