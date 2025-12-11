@@ -1,0 +1,75 @@
+#import "@preview/oxifmt:1.0.0": strfmt
+
+#let title_rect(t) = {
+rect(
+    inset: 2pt,
+    fill: rgb("aaaaaa"),
+    width: 100%,
+)[#text(
+  font: "New Computer Modern",
+  size: 8pt,
+  t
+)]
+}
+
+#let positive_rect(t) = {
+rect(
+    inset: 8pt,
+    fill: rgb("e4e5ea"),
+    width: 100%,
+    height: 12mm,
+)[#text(
+  font: "New Computer Modern",
+  size: 4pt,
+  t
+)]
+}
+
+#let negative_rect(t)= {
+rect(
+    inset: 8pt,
+    fill: rgb("e4e5ea"),
+    width: 100%,
+    height: 12mm,
+)[#text(
+  font: "New Computer Modern",
+  size: 4pt,
+  t
+)]
+}
+
+#let explanation_rect(t)= {
+rect(
+    inset: 8pt,
+    fill: rgb("e4e5ea"),
+    width: 100%,
+    height: 15mm,
+)[#text(
+  font: "New Computer Modern",
+  size: 4pt,
+  t
+)]
+}
+
+#let card(title, explanation, pos, neg, background, difficulty) = {
+grid(
+    columns: 2,
+    gutter: 1mm,
+    grid(
+        rows: (auto),
+        gutter: 1mm,
+        title_rect(title),
+        explanation_rect(explanation),
+        positive_rect(pos),
+        negative_rect(neg),
+        align(end)[#title_rect(strfmt("Difficulty: {}", difficulty))]
+    ),
+    align(start)[#image(background, width: 93%)],
+)
+}
+
+#grid(
+    columns: 2,
+    gutter: 1pt,
+    ##_CARDS_HERE_##
+)
