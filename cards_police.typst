@@ -1,0 +1,148 @@
+#import "@preview/oxifmt:1.0.0": strfmt
+#set page(margin: (inside: 0.0cm, outside: 0.5cm, y: 0.5cm))
+
+#let title_rect(t) = {
+rect(
+    inset: 6pt,
+    fill: rgb("eeeeee"),
+    width: 100%,
+)[#text(
+  font: "Noto Sans",
+  size: 10pt,
+  t
+)]
+}
+
+#let positive_rect(t) = {
+rect(
+    inset: 8pt,
+    fill: rgb("f5f5f5"),
+    width: 100%,
+    height: 25mm,
+)[#text(
+  font: "Noto Sans",
+  size: 9pt,
+  t
+)]
+}
+
+#let negative_rect(t)= {
+rect(
+    inset: 8pt,
+    fill: rgb("f5f5f5"),
+    width: 100%,
+    height: 27mm,
+)[#text(
+  font: "Noto Sans",
+  size: 9pt,
+  t
+)]
+}
+
+#let explanation_rect(t)= {
+rect(
+    inset: 10pt,
+    fill: rgb("e4e5ea"),
+    width: 100%,
+    height: 24mm,
+)[#text(
+  font: "Noto Sans",
+  size: 9pt,
+  t
+)]
+}
+
+#let card(title, explanation, pos, neg, background, difficulty) = {
+grid(
+    columns: (70mm, 70mm),
+    gutter: 0mm,
+    grid(
+        rows: (auto),
+        gutter: 0mm,
+        line(length: 100%),
+        align(center)[#title_rect(title)],
+        line(length: 100%),
+        explanation_rect(explanation),
+        line(length: 100%),
+        positive_rect(pos),
+        line(length: 100%),
+        negative_rect(neg),
+        line(length: 100%),
+        align(end)[#title_rect(strfmt("Difficulty: {}", difficulty))],
+        line(length: 100%),
+    ),
+    align(start)[#image(background, width: 93%)],
+)
+}
+
+#grid(
+    columns: 1,
+    gutter: 1pt,
+
+    // Movement Cards for the Police. Anyone can move one step per action point. Those cards
+    // allows you to move more than one step per action point.
+    card(
+        "Every breath you take",
+        "The police is trying to install a monitoring app on the criminal phone, if it succeeds you can move two extra steps each turn for 3 turns",
+        "Every breath you take, Every noise you make, I'll be watching you.",
+        "The criminal is smart and didn't feel for the advanced phishing techniques used by the police.",
+        "police.png",
+        "10"
+    ),
+    card(
+        "All Eyes on Me",
+        "You ask permission to access the security cameras from the country, to follow the criminal faster",
+        "You can move one extra steps for 4 rounds",
+        "The criminal's lawyer sends you a GDPR violation take down, you can't use the video cameras anymore.",
+        "police.png",
+        "10"
+    ),
+    card(
+        "We are the Punisher",
+        "You enter on a power trip trying to find the criminals, and roughen up some people at a local bar at Gare.",
+        "Someone knows the criminal, and spills out. Move three steps to his direction.",
+        "Nobody Knows the criminal and you are being sued for bringing people to hospital, take two rounds out",
+        "police.png",
+        "10"
+    ),
+    card(
+        "Good cop, Bad Cop",
+        "If you arrested one criminal, you can interrogate him to figure out where are his partners.",
+        "You are the good cop, The criminal panics, and spill his secrets, move two steps closed to any other criminal. If there is only one criminal, remove one card from his hand.",
+        "You are the bad cop, but the criminal lawyers up, you need a court order now. he walks free.",
+        "police.png",
+        "10"
+    ),
+    card(
+        "The politician helper",
+        "A group of students asks for help at the city hall",
+        "You are eager to help, and are able to host 1D6-1 students",
+        "There are no more homes for the students on the city, they continue their search.",
+        "police.png",
+        "10"
+    ),
+    card(
+        "A Tip",
+        "You receive a phone call describing people inside of an abandoned house, they think there are drugs there.",
+        "There are no drugs, but students. The students tell you how they got there. Move two steps to the criminal side.",
+        "They were right, there are drugs there, you do a press conference and takes a picture smilling for the newspaper. You lose one round.",
+        "police.png",
+        "10"
+    ),
+    card(
+        "Party Busters",
+        "You are undercover on an university party trying to find who is organizing the home invasions",
+        "The party is great, you dance, drink and do undercover things. You now know who the person is, move 5 steps on his direction.",
+        "The party is great, you dance, drink, and enters in an alcoholic coma. With a lipstick. You lose one round. Your boss is pissed.",
+        "police.png",
+        "10"
+    ),
+    card(
+        "New Police Cars",
+        "Luxembourg is rich and spend a lot of money on new police cars, you can drive faster, this round only, move 3 steps each movement action",
+        "You feel the breeze through your hair, you love those new cars. ",
+        "You sleep while driving and hit the car. luckly no one got hurt besides your feelings, lose one round.",
+        "police.png",
+        "10"
+    ),
+)

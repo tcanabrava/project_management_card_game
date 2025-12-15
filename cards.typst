@@ -1,13 +1,14 @@
 #import "@preview/oxifmt:1.0.0": strfmt
+#set page(margin: (inside: 0.5cm, outside: 0.5cm, y: 0.5cm))
 
 #let title_rect(t) = {
 rect(
-    inset: 2pt,
-    fill: rgb("aaaaaa"),
+    inset: 6pt,
+    fill: rgb("eeeeee"),
     width: 100%,
 )[#text(
-  font: "New Computer Modern",
-  size: 8pt,
+  font: "Noto Sans",
+  size: 10pt,
   t
 )]
 }
@@ -15,12 +16,12 @@ rect(
 #let positive_rect(t) = {
 rect(
     inset: 8pt,
-    fill: rgb("e4e5ea"),
+    fill: rgb("f5f5f5"),
     width: 100%,
-    height: 12mm,
+    height: 25mm,
 )[#text(
-  font: "New Computer Modern",
-  size: 4pt,
+  font: "Noto Sans",
+  size: 9pt,
   t
 )]
 }
@@ -28,48 +29,54 @@ rect(
 #let negative_rect(t)= {
 rect(
     inset: 8pt,
-    fill: rgb("e4e5ea"),
+    fill: rgb("f5f5f5"),
     width: 100%,
-    height: 12mm,
+    height: 27mm,
 )[#text(
-  font: "New Computer Modern",
-  size: 4pt,
+  font: "Noto Sans",
+  size: 9pt,
   t
 )]
 }
 
 #let explanation_rect(t)= {
 rect(
-    inset: 8pt,
+    inset: 10pt,
     fill: rgb("e4e5ea"),
     width: 100%,
-    height: 15mm,
+    height: 24mm,
 )[#text(
-  font: "New Computer Modern",
-  size: 4pt,
+  font: "Noto Sans",
+  size: 9pt,
   t
 )]
 }
 
 #let card(title, explanation, pos, neg, background, difficulty) = {
 grid(
-    columns: 2,
-    gutter: 1mm,
+    columns: (70mm, 70mm),
+    gutter: 0mm,
     grid(
         rows: (auto),
-        gutter: 1mm,
-        title_rect(title),
+        gutter: 0mm,
+        line(length: 100%),
+        align(center)[#title_rect(title)],
+        line(length: 100%),
         explanation_rect(explanation),
+        line(length: 100%),
         positive_rect(pos),
+        line(length: 100%),
         negative_rect(neg),
-        align(end)[#title_rect(strfmt("Difficulty: {}", difficulty))]
+        line(length: 100%),
+        align(end)[#title_rect(strfmt("Difficulty: {}", difficulty))],
+        line(length: 100%),
     ),
     align(start)[#image(background, width: 93%)],
 )
 }
 
 #grid(
-    columns: 2,
+    columns: 1,
     gutter: 1pt,
 
     // Movement Cards for the Students. Anyone can move one step per action point. Those cards
@@ -77,8 +84,8 @@ grid(
     card(
         "Ticket To Ride",
         "Move between neighbourhoods, transport is free after all.",
-        "You listen to beatles while ridding a smooth ride",
-        "Sheeps are in the streets, you forgot about the sheep parade. And she doesn't care :( \n Stuck for one round",
+        "You listen to Beatles while ridding a smooth ride",
+        "Sheep's are in the streets, you forgot about the sheep parade. And she doesn't care :( \n Stuck for one round",
         "students.png",
         "10"
     ),
@@ -93,8 +100,8 @@ grid(
     card(
         "Mercedes Benz",
         "You get a bus to a different neighbourhood. The driver looks like Janis Joplin.",
-        "Music from woodstock blasts from the driver seat, and she sings quite well. Maybe it's Janis Joplin after all.",
-        "The driver stops in gare, and you see her buying something shady, and disappears. You are in gare.",
+        "Music from Woodstock blasts from the driver seat, and she sings quite well. Maybe it's Janis Joplin after all.",
+        "The driver stops in Gare, and you see her buying something shady, and disappears.",
         "students.png",
         "10"
     ),
@@ -103,13 +110,13 @@ grid(
         "You find a `free` Veloh around, and quickly gets on top of it, you can move 5 stops.",
         "You feel the muscles of your leg and the wind in your face, the sweet feeling of liberty.",
 "You feel the muscles of your leg, and they hurt. Someone gives you a ticket to Coque, you look weak.
-spend one turn in Coque to not raise suspicions",
+Spend one turn in Coque to not raise suspicions",
         "students.png",
         "10"
     ),
     card(
         "Crazy Train",
-        "If you are in Gare, Paffendal or Dommeldange, Go on the train. It's *magic*. get out anywhere you like.",
+        "If you are in Gare, Paffenthal or Dommeldange, Go on the train. It's *magic*. get out anywhere you like.",
         "Suddenly you see Dio and Ozzy sitting near you in the train, life is good.",
         "The magic was just stress, you find yourself in Gare again. Life is hard.",
         "students.png",
@@ -158,9 +165,9 @@ Go to the nearest hospital, wait one turn.",
         "10"
     ),
     card(
-        "The Sugarloaf Cable Car",
-        "If you are near paffendal, you can move between neighbourhoods",
-        "You feel like james bond when he was against the man with the golden gun,
+        "The Sugar loaf Cable Car",
+        "If you are near Paffenthal, you can move between neighbourhoods",
+        "You feel like James Bond when he was against the man with the golden gun,
 the only things missing are the Rio de Janeiro Sun, Heat, and Beach.",
         "The cable car stops in the middle of the trip, it's broken! You see your life
 pass as the company takes it's time to fix it. You lose one round",
@@ -172,11 +179,318 @@ pass as the company takes it's time to fix it. You lose one round",
         "You use a bike from the city to run around 5 spots in one action",
         "This is a new veloh bike, they are good, you feel like you could do this all day.",
         "Someone sees you stealing the bike and call the cops. If police is in the game they
-take one free movement torwards your direction, if not, they join the game.",
+take one free movement towards your direction, if not, they join the game.",
         "students.png",
         "10"
     ),
 
     // Cards that allow the Student helper to find homes faster, or to save the students in some other way.
+    card(
+        "Home Alone",
+        "After you find an abandoned home, you can home three students there.",
+        "Home is good, and strangely even the heating and electricity are working.",
+        "A blonde kid starts to scream and shoot you with pellets. You run, but slips on a banana peel.
+You go to hospital and waste one turn :(",
+        "students.png",
+        "10"
+    ),
+    card(
+        "Heartbreak Hotel",
+        "An wealthy donor gives you a room in a hotel to host a student for the semester.",
+        "Strangely his voice sounds like Elvis Presley. But the hotel is good.",
+        "The student is Heartbroken, and couldn't stay: The 50's songs made him cry.",
+        "students.png",
+        "10"
+    ),
+    card(
+        "Heartbreak Hotel",
+        "An wealthy donor gives you a room in a hotel to host a student for the semester.",
+        "Strangely his voice sounds like Elvis Presley. But the hotel is good.",
+        "The student is Heartbroken, and couldn't stay: The 50's songs made him cry.",
+        "students.png",
+        "10"
+    ),
+    card(
+        "Just like the french",
+        "You cause a commotion and start a strike for better housing in Luxembourg.",
+        "Students join the chorus and there is a parade claiming support.
+Politicians will have to listen now. Save up to 5 students, decided by D6 - 1.",
+        "And it flops. You and your dog are the only one at the parade. You hide in shame for one round.",
+        "students.png",
+        "10"
+    ),
+    card(
+        "Liberté, Égalité, Fraternité",
+        "You give an interview in an anarchist radio pointing out that people are indeed people,
+and deserve homes.",
+        "People call to host. you can save D6-2 students.",
+        "The police intercepts the radio signal, they have one free movement towards you.",
+        "students.png",
+        "10"
+    ),
+    card(
+        "Innocents (2003)",
+        "You find couple that are willing to host an art-minded student.",
+        "They bring the student to Jazz concerts and Music festivals, Life is good.",
+        "Unfortunately they are too open minded for the student, he still needs a place to live.",
+        "students.png",
+        "10"
+    ),
+    card(
+        "Le Fabuleux Destin",
+        "An apartment has space for a student, but some of the residents are quite... peculiar.",
+        "The student is also peculiar and enjoys posing for art for a neighbour and his student.
+She has small hair and dark eyes.",
+        "A girl called Amelie starts to stalk him with random pictures and messages, the student is afraid, and runs away.",
+        "students.png",
+        "10"
+    ),
+    card(
+        "Into the Wild",
+        "Some students (D6-2) are in love with nature, bonfires and guitars,
+they decide that they can live in the forests near the University",
+        "Police appears to save them from the winter, You didn't save them, but you tried.",
+        "The cook didn't know what to do, and asked ChagGPT for the recipe.
+And apparently all mushrooms are edible, some only once. Police is investigating. Everyone is in hospital.
+(Police moves 2 spots to your direction)",
+        "students.png",
+        "10"
+    ),
+    card(
+        "Tetris!",
+        "Some students (D6-2) decide that they will move to the tetris building",
+        "And they go, not your problem anymore.",
+        "The principal asks who is the organizer and they rat you out, police moves 2 nodes to your direction",
+        "students.png",
+        "10"
+    ),
+    card(
+        "Modern Times",
+        "You help (D6-2) students to find student jobs, so they can pay for their homes",
+        "They are not charlie but they work in a chocolate factory.",
+        "They are drug mules for Gare, hey, its a living. Police moves one step to your direction",
+        "students.png",
+        "10"
+    ),
+    card(
+        "Panama Papers!",
+        "A company went bankrupt, and vacated the building, you can host D6 students",
+        "The owner still pays for electricity and water, students are happy",
+        "Cameras inside the building record your face, police moves one step to your direction",
+        "students.png",
+        "10"
+    ),
+    card(
+        "Bazinga!",
+        "Thee students from physics have an opening, they sound nice, but a bit weird",
+        "And so is the student, they fit right in",
+        "Apparently there was a fight because the student sit on somebody else spots",
+        "students.png",
+        "10"
+    ),
+    card(
+        "Jumanji!",
+        "Some students (D6-2) decide that they will move to the Tetris building",
+        "And they go, not your problem anymore.",
+        "The principal asks who is the organizer and they rat you out, police moves 2 nodes to your direction",
+        "students.png",
+        "10"
+    ),
+    card(
+        "Pied Piper of Hamelin",
+        "Usable on an empty home. You find a key laying around, and it opens a locked room.",
+        "You can host two more people on this home",
+        "And the room is fully infested of rats, no one wants to stay in the home anymore.
+You see a man with a flute in his hand running towards you. He calls the police. (police moves one step closer to you.)",
+        "students.png",
+        "10"
+    ),
+    card(
+        "Gëlle Fra",
+        "You hide on the cave of a home nearby waiting for the police to lose you.",
+        "Police moves three steps in the wrong direction.",
+        "Like the golden lady, you were forgotten in the Cellar for way longer than it should. Wait two turns",
+        "students.png",
+        "10"
+    ),
+    card(
+        "Animal House",
+        "A rich family went to travel to Bahamas in the winter, you can have the home for three months,
+You can host 1D6 people on this home. It even has a pool.",
+        "The students understand that it's a favor and do their best to keep things low level.",
+        "One of the students is a Frat boy, and parties loud. The police is called. (The police moves one step closed to you)",
+        "students.png",
+        "10"
+    ),
+    card(
+        "Sag mir, wo die Blumen sind",
+        "You start a protest singing Arlo Guthrie and Pete Seeger songs, thinking `Those people can't stand poetry`.
+Luckly you will find some homes for people. ",
+        "A Group of long white hair, motorcycle jackets, joins the parade singing. They offer to host some of the students.",
+        "Nobody remembers those singers now, their song is not touching anybody's heart. You waste one round cleaning out the protest",
+        "students.png",
+        "10"
+    ),
+    card(
+        "Hostel California",
+        "You got enough money to send some students to a hostel, but they may never leave.",
+        "At least the place seems nice, there's a smell of colitas rising up through the air. You save D6-2 students",
+        "The students are in an infinite discussion if a Wine is a Spirit, you leave them there, half of the students
+follow you, apparently there was a long line in checkout, some people said they could never leave.",
+        "students.png",
+        "10"
+    ),
 
+    // Cards that affect the other player hand.
+    card(
+        "Are you Feeling Lucky?",
+        "You join a forbidden poker ring, you know the police is there, they know you are there. The stakes are high.",
+        "You won the poker hand, the police will leave you in peace for 2 rounds.",
+        "The police won, you lose two cards from your hand.",
+        "students.png",
+        "10"
+    ),
+    card(
+        "Is this Switzerland?",
+        "No, it's Luxembourg, but it can also be neutral territory. You accept to talk to the police to stop your actions.\nYou and the police got a deal:",
+        "they will leave you alone if you don't enter kirschberg neighbour for three turns.",
+        "they will arrest you and you will pay a fine in the form of a formal lecture at University of Belval, about the housing crisis. You lose one round",
+        "students.png",
+        "10"
+    ),
+    card(
+        "Benelux!",
+        "You make a demonstration in front of the European Parliament, housing crisis is real!",
+        "To avoid bad press, the government gives an apartment, you can host up to 6 people..",
+        "To avoid bad press, the government sends the police to stop that nonsense. you are in jail.",
+        "students.png",
+        "10"
+    ),
+    card(
+        "Elwood & Jake",
+        "Two strange man appear, dressed in black tie, with black hat and dark glasses.
+They say they are in a mission from god.
+They want your students for their blues band.",
+        "You love blues, and you gladly send the students their way.
+Aparently both of them just got out of jail?",
+        "More than a hundred police cars appears, One starts to do a monotonous
+(but rhythmically perfect) monologue, the other grabs a dynamite. (lose one turn talking to your lawyers)",
+        "students.png",
+        "10"
+    ),
+    card(
+        "The Hills are Alive",
+        "There is a musical being recorded in Paffenthal, You you dress two students in cosplay and send them there.",
+        "The director loves their energy, and hires them as scenery. They can't move, but at least they have a place to sleep.",
+        "The movie is from a far right political party,
+they call ICE on the students. Someone tells them that they are not in the United States.
+The only Ice we have is the cold heart of the winter",
+        "students.png",
+        "10"
+    ),
+    card(
+        "Luxemburgische Standardsprache",
+        "You ask help on the student office to host some newcomers that can't find a place to live.",
+        "There's only one vacancy, but that's not a problem, she will make sure two can rest. But one will need to sleep in the floor.",
+        "You understand German, and you don't understand this. Probably the student office just don't want to talk to you. Someone tells you that luxembourg is not German, You lose one round.",
+        "students.png",
+        "10"
+    ),
+    card(
+        "Parlez Vous Francais?",
+        "The woman on the reception of a hotel only speaks french. Can you handle her?",
+        "Oui mon frere. (save two students)",
+        "Sorry I don't speak French. (lose one turn on an AI translator)",
+        "students.png",
+        "10"
+    ),
+    card(
+        "Falas Portugues?",
+        "A Very sweet elderly woman called you to help, but she can only speak in Portuguese?",
+        "Falo Sim. (save two students)",
+        "Sorry I don't speak Portuguese. (lose one turn on an AI translator)",
+        "students.png",
+        "10"
+    ),
+    card(
+        "Hidden in Plain Sight",
+        "You move some students inside of the library, there's places to sleep and all.",
+        "They just need to pretend they are studing",
+        "A student took a shower on the library, police is called.",
+        "students.png",
+        "10"
+    ),
+    card(
+        "Ace of Spades!",
+        "You have an Ace in your sleeves, and calls your lawyer!",
+        "get out of jail free card",
+        "But nobody likes Motorhead anymore. You waste one turn on explaining that Rock's not dead.",
+        "students.png",
+        "10"
+    ),
+    // Extra cards
+    card(
+        "Good Luck",
+        "Discard your entire hand and get new cards",
+        "",
+        "",
+        "students.png",
+        ""
+    ),
+    card(
+        "Hey! No Picking!",
+        "Discard one card from the oponent hand",
+        "",
+        "",
+        "students.png",
+        ""
+    ),
+    card(
+        "Full House",
+        "Draw two cards, this allows you to keep more than 5 at hand",
+        "",
+        "",
+        "students.png",
+        ""
+    ),
+    card(
+        "Who Watches the Watchmen?",
+        "Get one card from your oponent and put it in your hand.",
+        "",
+        "",
+        "students.png",
+        ""
+    ),
+    card(
+        "Lawyer! Lawyer!",
+        "Pants on Fire.",
+        "Get out of Jail Free Card",
+        "",
+        "students.png",
+        ""
+    ),
+    card(
+        "Better Call Saul!",
+        "At least he is not busting out drug dealers today.",
+        "Get out of Jail Free Card",
+        "",
+        "students.png",
+        ""
+    ),
+    card(
+        "Perry Mason!",
+        "Does anyone remember him today?",
+        "Get out of Jail Free Card",
+        "",
+        "students.png",
+        ""
+    ),
+    card(
+        "Like a Virgin!",
+        "Getting out of jail for the first time!",
+        "Get out of Jail Free Card",
+        "",
+        "students.png",
+        ""
+    ),
 )
